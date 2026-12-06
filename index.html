@@ -12,8 +12,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-    <!-- QRCode.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <style>
         :root {
@@ -110,7 +108,7 @@
     <audio id="bg-music" src="./downloadvideoVN_-yh_720p.mp4" preload="auto" loop playsinline></audio>
 
     <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 px-4 py-3.5 flex items-center justify-between max-w-2xl mx-auto">
+    <header class="sticky top-0 z-40 px-4 py-3.5 flex items-center justify-between max-w-lg mx-auto">
         <div class="flex items-center gap-2.5 bg-[#3E2723]/85 backdrop-blur-md px-4 py-2 rounded-full border border-[#C86D44]/40 text-[#F6F1EB] shadow-md">
             <span class="text-base">🍂</span>
             <div class="leading-none">
@@ -119,20 +117,11 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-2">
-            <!-- Sound Toggle Button -->
-            <button id="soundToggleBtn" onclick="toggleMute()" title="Bật/Tắt nhạc nền"
-                class="w-10 h-10 rounded-full bg-[#3E2723]/85 hover:bg-[#4E342E] backdrop-blur-md border border-[#C86D44]/40 text-[#F6F1EB] flex items-center justify-center transition active:scale-95 shadow-md">
-                <i id="soundIcon" class="fa-solid fa-volume-high text-sm"></i>
-            </button>
-
-            <!-- Mode Switch Button -->
-            <button id="modeSwitchBtn" onclick="toggleMode()"
-                class="px-4 py-2 rounded-full bg-[#C86D44] hover:bg-[#B55D36] text-[#FBF8F3] font-semibold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition active:scale-95 border border-[#E59875]/40">
-                <i id="modeIcon" class="fa-solid fa-qrcode"></i>
-                <span id="modeText">Tạo Mã QR Quà Tặng</span>
-            </button>
-        </div>
+        <!-- Sound Toggle Button -->
+        <button id="soundToggleBtn" onclick="toggleMute()" title="Bật/Tắt nhạc nền"
+            class="w-10 h-10 rounded-full bg-[#3E2723]/85 hover:bg-[#4E342E] backdrop-blur-md border border-[#C86D44]/40 text-[#F6F1EB] flex items-center justify-center transition active:scale-95 shadow-md">
+            <i id="soundIcon" class="fa-solid fa-volume-high text-sm"></i>
+        </button>
     </header>
 
     <!-- Custom Toast Notification -->
@@ -144,7 +133,7 @@
     </div>
 
     <!-- ==========================================
-         VIEW 1: RECEIVER VIEW (MỞ GÓI TRÀ PHÊ LA)
+         RECEIVER VIEW (MỞ GÓI TRÀ PHÊ LA)
          ========================================== -->
     <main id="receiverView" class="max-w-lg mx-auto px-4 pt-2">
 
@@ -402,177 +391,22 @@
                 </div>
             </div>
 
-            <!-- Footer Replay & Studio CTA -->
-            <div class="text-center pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <!-- Footer Replay -->
+            <div class="text-center pt-2">
                 <button onclick="resetGiftView()" class="text-[#E6C7B2] hover:text-white text-xs font-medium underline">
                     ↺ Đóng gói & mở lại bưu kiện
                 </button>
-                <span class="hidden sm:inline text-[#F6F1EB]/30">•</span>
-                <button onclick="toggleMode()" class="px-4 py-2 rounded-full bg-[#F6F1EB]/15 hover:bg-[#F6F1EB]/25 text-[#F6F1EB] text-xs font-semibold backdrop-blur-sm border border-[#F6F1EB]/25 transition">
-                    🏕️ Tạo Mã QR Phê La cho quán / bạn bè
-                </button>
             </div>
         </section>
-    </main>
-
-    <!-- ==========================================
-         VIEW 2: PHÊ LA QR STUDIO (QUẦY / BẠN BÈ)
-         ========================================== -->
-    <main id="creatorView" class="hidden max-w-2xl mx-auto px-4 pt-2 pb-12">
-        <div class="kraft-card rounded-3xl p-6 sm:p-8 reveal-card">
-            <div class="flex items-start justify-between gap-3 border-b border-[#DFD3C3] pb-4 mb-6">
-                <div>
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-[#C86D44]">Phê La QR Studio</span>
-                    <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-[#3E2723] mt-0.5">
-                        Thiết Kế Mã QR Quà Tặng Đặc Sản
-                    </h2>
-                    <p class="text-xs sm:text-sm text-[#6D4C41] mt-1">
-                        Dành cho quầy thu ngân in dán ly trà hoặc bạn bè gửi lời nhắn rủ nhau đi Phê La.
-                    </p>
-                </div>
-                <button onclick="toggleMode()" class="shrink-0 px-3.5 py-2 rounded-xl bg-[#2E4033] hover:bg-[#3E2723] text-[#F6F1EB] text-xs font-bold transition">
-                    Xem bưu kiện ➔
-                </button>
-            </div>
-
-            <form id="qrCreatorForm" onsubmit="event.preventDefault(); generateCustomQR(true);" class="space-y-5">
-                
-                <!-- Quick Presets for Phê La -->
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-[#5D4037] mb-2">🍂 Chọn nhanh kịch bản Phê La:</label>
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="applyPreset('regular')" class="px-3 py-1.5 rounded-xl bg-[#2E4033] hover:bg-[#233227] text-[#F6F1EB] text-xs font-semibold transition">
-                            🏕️ Cảm ơn khách quen
-                        </button>
-                        <button type="button" onclick="applyPreset('birthday')" class="px-3 py-1.5 rounded-xl bg-[#C86D44] hover:bg-[#B25C36] text-white text-xs font-semibold transition">
-                            🎂 Sinh nhật đồng điệu
-                        </button>
-                        <button type="button" onclick="applyPreset('crush')" class="px-3 py-1.5 rounded-xl bg-[#EFE2D3] hover:bg-[#E2D0BC] text-[#3E2723] border border-[#C86D44]/40 text-xs font-semibold transition">
-                            💌 Rủ Crush đi Phê La
-                        </button>
-                        <button type="button" onclick="applyPreset('troll')" class="px-3 py-1.5 rounded-xl bg-[#EFE2D3] hover:bg-[#E2D0BC] text-[#3E2723] border border-[#2E4033]/30 text-xs font-semibold transition">
-                            🤡 Hội nghiện Ô Long
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Receiver & Sender / Branch -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-[#3E2723] mb-1.5">Tên người nhận *</label>
-                        <input type="text" id="inputReceiver" placeholder="VD: Tâm Hồn Đồng Điệu, Minh Anh..." required
-                            class="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D7C7B2] focus:border-[#C86D44] focus:ring-2 focus:ring-[#C86D44]/25 outline-none text-sm font-medium text-[#3E2723]">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-[#3E2723] mb-1.5">Người gửi / Chi nhánh Phê La *</label>
-                        <input type="text" id="inputSender" placeholder="VD: Phê La Lý Tự Trọng, Hội Bạn Thân..." required
-                            class="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D7C7B2] focus:border-[#C86D44] focus:ring-2 focus:ring-[#C86D44]/25 outline-none text-sm font-medium text-[#3E2723]">
-                    </div>
-                </div>
-
-                <!-- Postcard Greeting -->
-                <div>
-                    <label class="block text-xs font-bold text-[#3E2723] mb-1.5">Lời chúc trên bưu thiếp *</label>
-                    <textarea id="inputMessage" rows="3" placeholder="Viết lời nhắn gửi ấm áp, chill đúng chất Đà Lạt..." required
-                        class="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D7C7B2] focus:border-[#C86D44] focus:ring-2 focus:ring-[#C86D44]/25 outline-none text-sm font-editorial text-[#3E2723]"></textarea>
-                </div>
-
-                <!-- Meme Selection & Optional Media URL -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-[#3E2723] mb-1.5">Chọn Meme "Chuyện Đi Phê La"</label>
-                        <select id="inputMemeTheme" class="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D7C7B2] focus:border-[#C86D44] outline-none text-sm font-medium text-[#3E2723]">
-                            <option value="0">🧋 Sáng bảo tiết kiệm, chiều cầm Ô Long Nhài Sữa</option>
-                            <option value="1">🧊 100% đường 100% đá nhưng vẫn sợ mập</option>
-                            <option value="2">⏳ Đợi trân châu gạo rang mòn mỏi nhưng vẫn mê</option>
-                            <option value="3">🏕️ Đi Phê La không chỉ uống trà, mà đi tìm bình yên</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-[#3E2723] mb-1.5">Link YouTube / Ảnh GIF riêng (Tùy chọn)</label>
-                        <input type="url" id="inputMediaUrl" placeholder="Dán link YouTube hoặc .gif nếu muốn..."
-                            class="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D7C7B2] focus:border-[#C86D44] outline-none text-sm font-medium text-[#3E2723]">
-                    </div>
-                </div>
-
-                <!-- Voucher Settings -->
-                <div class="p-4 rounded-2xl bg-[#EFE6DA] border border-[#D7C7B2] space-y-3">
-                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#2E4033] flex items-center gap-1.5">
-                        <i class="fa-solid fa-ticket text-[#C86D44]"></i> Thiết lập Vé Thưởng Voucher Phê La
-                    </h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-[#3E2723] mb-1">Nội dung ưu đãi *</label>
-                            <input type="text" id="inputVoucherTitle" placeholder="VD: Tặng 01 Topping Trân Châu Gạo Rang" required
-                                class="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-[#D7C7B2] focus:border-[#C86D44] outline-none text-sm font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-[#3E2723] mb-1">Mã Voucher *</label>
-                            <input type="text" id="inputVoucherCode" placeholder="VD: PHELA-CHILL2026" required
-                                class="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-[#D7C7B2] focus:border-[#C86D44] outline-none text-sm font-mono font-bold uppercase text-[#C86D44]">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-[#3E2723] mb-1">Hạn sử dụng & Điều kiện áp dụng</label>
-                        <input type="text" id="inputVoucherExpiry" placeholder="VD: Áp dụng cho hóa đơn từ 65.000đ tại quầy"
-                            class="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-[#D7C7B2] focus:border-[#C86D44] outline-none text-sm font-medium">
-                    </div>
-                </div>
-
-                <button type="submit"
-                    class="w-full py-3.5 px-6 rounded-2xl bg-[#3E2723] hover:bg-[#2E4033] text-[#F6F1EB] font-bold text-base shadow-xl shadow-[#3E2723]/25 transition active:scale-95 flex items-center justify-center gap-2 border border-[#C86D44]/50">
-                    <i class="fa-solid fa-qrcode text-[#E89B74]"></i>
-                    <span>XUẤT MÃ QR TEM ĐẶC SẢN PHÊ LA</span>
-                </button>
-            </form>
-
-            <!-- Generated QR Code Result Panel -->
-            <div id="qrResultPanel" class="mt-8 pt-6 border-t border-[#DFD3C3] text-center">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-[#2E4033] text-[#F6F1EB] text-xs font-bold mb-2.5">
-                    ✓ Mã QR Phê La đã sẵn sàng in ấn & chia sẻ
-                </span>
-                <p class="text-xs text-[#6D4C41] mb-4 max-w-md mx-auto">
-                    Tải ảnh tem QR bên dưới để đặt tại quầy thu ngân, dán lên ly trà Ô Long hoặc gửi qua tin nhắn cho bạn bè!
-                </p>
-
-                <!-- Framed Phê La Stamp QR Preview -->
-                <div class="inline-block p-5 bg-[#FBF8F3] rounded-2xl shadow-xl border-2 border-dashed border-[#C86D44]">
-                    <p class="font-serif-title font-bold text-xs tracking-widest text-[#3E2723] uppercase mb-2">PHÊ LA • ĐẶC SẢN</p>
-                    <div id="qrcodeCanvasContainer" class="flex items-center justify-center bg-white p-2.5 rounded-xl border border-[#DFD3C3]"></div>
-                    <p class="text-[11px] font-bold text-[#C86D44] mt-2.5 tracking-wide uppercase">Quét mã mở gói quà 🍂</p>
-                </div>
-
-                <!-- Share & Print Download Actions -->
-                <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <button onclick="downloadQRImage()"
-                        class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#3E2723] hover:bg-[#2B1B17] text-[#F6F1EB] font-bold text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-95">
-                        <i class="fa-solid fa-print text-[#E89B74]"></i>
-                        <span>Tải Tem QR In Ấn</span>
-                    </button>
-                    <button onclick="copyShareLink()"
-                        class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#EFE2D3] hover:bg-[#E2D0BC] text-[#3E2723] border border-[#C86D44]/40 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-95">
-                        <i class="fa-solid fa-link text-[#C86D44]"></i>
-                        <span>Sao chép Link</span>
-                    </button>
-                    <button onclick="previewCreatedGift()"
-                        class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#2E4033] hover:bg-[#223026] text-[#F6F1EB] font-bold text-sm flex items-center justify-center gap-2 transition active:scale-95">
-                        <i class="fa-solid fa-eye"></i>
-                        <span>Mở thử quà</span>
-                    </button>
-                </div>
-            </div>
-        </div>
     </main>
 
     <script>
         // ==========================================
         // 1. PHÊ LA MEME COLLECTION & DEFAULT DATA
         // ==========================================
-        let isCreatorMode = false;
         let isMuted = false;
         let isScratchRevealed = false;
         let currentMemeIndex = 0;
-        let currentShareUrl = window.location.href;
         let mp4Playable = true;
 
         const PHELA_MEMES = [
@@ -804,14 +638,6 @@
         // ==========================================
         // 3. URL HASH ENCODING / DECODING
         // ==========================================
-        function encodeGiftDataToHash(dataObj) {
-            const jsonStr = JSON.stringify(dataObj);
-            const utf8Bytes = new TextEncoder().encode(jsonStr);
-            let binary = '';
-            utf8Bytes.forEach(b => binary += String.fromCharCode(b));
-            return btoa(binary);
-        }
-
         function decodeGiftDataFromHash() {
             try {
                 const hash = window.location.hash;
@@ -1060,14 +886,7 @@
         // 7. COPY CODE & EXPORT PHÊ LA VOUCHER PNG
         // ==========================================
         function copyVoucherCode() {
-            copyTextFallback(activeGiftData.vc, `Đã sao chép mã: ${activeGiftData.vc}`);
-        }
-
-        function copyShareLink() {
-            copyTextFallback(currentShareUrl, "Đã sao chép link bưu kiện Phê La!");
-        }
-
-        function copyTextFallback(text, successMsg) {
+            const text = activeGiftData.vc;
             const tempInput = document.createElement('input');
             tempInput.value = text;
             document.body.appendChild(tempInput);
@@ -1075,7 +894,7 @@
             tempInput.setSelectionRange(0, 99999);
             try {
                 document.execCommand('copy');
-                showToast(successMsg);
+                showToast(`Đã sao chép mã: ${text}`);
             } catch (err) {
                 showToast("Hãy bôi đen mã để sao chép thủ công nhé!", true);
             }
@@ -1144,191 +963,7 @@
         }
 
         // ==========================================
-        // 8. PHÊ LA QR STUDIO & PRINTABLE STAMP QR
-        // ==========================================
-        function toggleMode() {
-            isCreatorMode = !isCreatorMode;
-            const receiverView = document.getElementById('receiverView');
-            const creatorView = document.getElementById('creatorView');
-            const modeText = document.getElementById('modeText');
-            const modeIcon = document.getElementById('modeIcon');
-
-            if (isCreatorMode) {
-                receiverView.classList.add('hidden');
-                creatorView.classList.remove('hidden');
-                modeText.textContent = "Quay lại Bưu Kiện";
-                modeIcon.className = "fa-solid fa-mug-hot";
-                syncFormWithActiveData();
-                generateCustomQR(false);
-            } else {
-                creatorView.classList.add('hidden');
-                receiverView.classList.remove('hidden');
-                modeText.textContent = "Tạo Mã QR Quà Tặng";
-                modeIcon.className = "fa-solid fa-qrcode";
-            }
-        }
-
-        function syncFormWithActiveData() {
-            document.getElementById('inputReceiver').value = activeGiftData.r;
-            document.getElementById('inputSender').value = activeGiftData.s;
-            document.getElementById('inputMessage').value = activeGiftData.m;
-            document.getElementById('inputMemeTheme').value = activeGiftData.t || "0";
-            document.getElementById('inputMediaUrl').value = activeGiftData.u || "";
-            document.getElementById('inputVoucherTitle').value = activeGiftData.vt;
-            document.getElementById('inputVoucherCode').value = activeGiftData.vc;
-            document.getElementById('inputVoucherExpiry').value = activeGiftData.ve;
-        }
-
-        function applyPreset(type) {
-            if (type === 'regular') {
-                document.getElementById('inputSender').value = "Phê La • Nốt Hương Đặc Sản";
-                document.getElementById('inputMessage').value = "Cảm ơn tâm hồn đồng điệu đã ghé thăm Phê La hôm nay! Chúc bạn có những phút giây thưởng trà thật thư thái, nhẹ nhàng như sương sớm Đà Lạt. 🍂";
-                document.getElementById('inputMemeTheme').value = "3";
-                document.getElementById('inputVoucherTitle').value = "Tặng 01 Topping Trân Châu Gạo Rang";
-                document.getElementById('inputVoucherCode').value = "PHELA-DONGDIEU";
-                document.getElementById('inputVoucherExpiry').value = "Áp dụng cho lần ghé quán tiếp theo";
-            } else if (type === 'birthday') {
-                document.getElementById('inputMessage').value = "Chúc mừng sinh nhật người bạn đồng điệu! Chúc tuổi mới thật nhiều sức khỏe, bình yên trong tâm hồn và lúc nào cũng rạng rỡ như nắng sớm cao nguyên nhé! 🎂🏕️";
-                document.getElementById('inputMemeTheme').value = "0";
-                document.getElementById('inputVoucherTitle').value = "Mua 1 Tặng 1 Ô Long Nhài Sữa";
-                document.getElementById('inputVoucherCode').value = "PHELA-HPBD26";
-                document.getElementById('inputVoucherExpiry').value = "Áp dụng trong tuần lễ sinh nhật";
-            } else if (type === 'crush') {
-                document.getElementById('inputMessage').value = "Hôm nay trời đẹp quá, tự nhiên lại nhớ đến hương trà Ô Long và... người đang đọc tấm bưu thiếp này. Cuối tuần mình đi Phê La chill một chút nhé? 💌🍂";
-                document.getElementById('inputMemeTheme').value = "2";
-                document.getElementById('inputVoucherTitle').value = "01 Buổi Hẹn Phê La (Tớ Bao Trọn Gói)";
-                document.getElementById('inputVoucherCode').value = "HENHO-PHELA";
-                document.getElementById('inputVoucherExpiry').value = "Chỉ cần gật đầu là đi liền!";
-            } else if (type === 'troll') {
-                document.getElementById('inputMessage').value = "Sáng vừa tự hứa tháng này tiết kiệm, chiều đã thấy quét mã QR nhận voucher trà sữa rồi đúng không? Thôi thì tự thưởng cho bản thân một ly thật ngon nha! 🧋😆";
-                document.getElementById('inputMemeTheme').value = "1";
-                document.getElementById('inputVoucherTitle').value = "Giảm 20.000đ cho đơn từ 80.000đ";
-                document.getElementById('inputVoucherCode').value = "NGHIENOLONG20";
-                document.getElementById('inputVoucherExpiry').value = "Áp dụng tại quầy Phê La";
-            }
-            generateCustomQR(true);
-        }
-
-        function generateCustomQR(notify = true) {
-            const newData = {
-                r: document.getElementById('inputReceiver').value.trim() || "Tâm Hồn Đồng Điệu",
-                s: document.getElementById('inputSender').value.trim() || "Phê La • Nốt Hương Đặc Sản",
-                m: document.getElementById('inputMessage').value.trim() || DEFAULT_GIFT_DATA.m,
-                t: document.getElementById('inputMemeTheme').value,
-                u: document.getElementById('inputMediaUrl').value.trim(),
-                vt: document.getElementById('inputVoucherTitle').value.trim() || "Tặng 01 Topping Trân Châu Ô Long",
-                vc: (document.getElementById('inputVoucherCode').value.trim() || "PHELA2026").toUpperCase(),
-                ve: document.getElementById('inputVoucherExpiry').value.trim() || "Áp dụng tại quầy Phê La"
-            };
-
-            renderGiftData(newData);
-
-            const encodedHash = encodeGiftDataToHash(newData);
-            const baseUrl = window.location.href.split('#')[0];
-            currentShareUrl = `${baseUrl}#phela=${encodedHash}`;
-
-            try {
-                window.history.replaceState(null, '', `#phela=${encodedHash}`);
-            } catch (e) {}
-
-            const qrContainer = document.getElementById('qrcodeCanvasContainer');
-            qrContainer.innerHTML = "";
-            new QRCode(qrContainer, {
-                text: currentShareUrl,
-                width: 200,
-                height: 200,
-                colorDark: "#3E2723",
-                colorLight: "#FFFFFF",
-                correctLevel: QRCode.CorrectLevel.M
-            });
-
-            if (notify) {
-                showToast("Đã tạo mã QR tem đặc sản Phê La! 🍂");
-            }
-        }
-
-        function previewCreatedGift() {
-            generateCustomQR(false);
-            toggleMode();
-            resetGiftView();
-        }
-
-        function downloadQRImage() {
-            const qrContainer = document.getElementById('qrcodeCanvasContainer');
-            const img = qrContainer.querySelector('img');
-            const canvas = qrContainer.querySelector('canvas');
-
-            const exportCanvas = document.createElement('canvas');
-            exportCanvas.width = 440;
-            exportCanvas.height = 540;
-            const ctx = exportCanvas.getContext('2d');
-
-            const grad = ctx.createLinearGradient(0, 0, 440, 540);
-            grad.addColorStop(0, '#3E2723');
-            grad.addColorStop(1, '#2E4033');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 440, 540);
-
-            ctx.fillStyle = '#F6F1EB';
-            ctx.beginPath();
-            ctx.roundRect(24, 24, 392, 492, 22);
-            ctx.fill();
-
-            ctx.strokeStyle = '#C86D44';
-            ctx.lineWidth = 2;
-            ctx.setLineDash([6, 5]);
-            ctx.beginPath();
-            ctx.roundRect(36, 36, 368, 468, 16);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            ctx.fillStyle = '#3E2723';
-            ctx.font = 'bold 22px Georgia, serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('PHÊ LA', 220, 78);
-
-            ctx.fillStyle = '#C86D44';
-            ctx.font = 'bold 11px sans-serif';
-            ctx.fillText('NỐT HƯƠNG ĐẶC SẢN • ĐÀ LẠT CHILL', 220, 98);
-
-            ctx.fillStyle = '#5D4037';
-            ctx.font = 'italic 14px Georgia, serif';
-            ctx.fillText(`Gửi: ${activeGiftData.r}`, 220, 126);
-
-            const drawQRAndSave = (sourceEl) => {
-                ctx.fillStyle = '#FFFFFF';
-                ctx.beginPath();
-                ctx.roundRect(92, 145, 256, 256, 14);
-                ctx.fill();
-
-                ctx.drawImage(sourceEl, 104, 157, 232, 232);
-
-                ctx.fillStyle = '#2E4033';
-                ctx.font = 'bold 15px sans-serif';
-                ctx.fillText('QUÉT MÃ MỞ GÓI QUÀ & VOUCHER 🍂', 220, 434);
-
-                ctx.fillStyle = '#795548';
-                ctx.font = '12px sans-serif';
-                ctx.fillText(`Từ: ${activeGiftData.s}`, 220, 462);
-
-                const link = document.createElement('a');
-                link.download = `QR-PheLa-${activeGiftData.r}.png`;
-                link.href = exportCanvas.toDataURL('image/png');
-                link.click();
-                showToast("Đã tải tem mã QR Phê La để in ấn! 🖨️");
-            };
-
-            if (canvas) {
-                drawQRAndSave(canvas);
-            } else if (img && img.src) {
-                const tempImg = new Image();
-                tempImg.onload = () => drawQRAndSave(tempImg);
-                tempImg.src = img.src;
-            }
-        }
-
-        // ==========================================
-        // 9. TOAST NOTIFICATION & INITIALIZATION
+        // 8. TOAST NOTIFICATION & INITIALIZATION
         // ==========================================
         let toastTimer = null;
         function showToast(msg, isError = false) {
@@ -1370,7 +1005,7 @@
         });
 
         window.addEventListener('resize', () => {
-            if (!isCreatorMode && !document.getElementById('giftContentScreen').classList.contains('hidden') && !isScratchRevealed) {
+            if (!document.getElementById('giftContentScreen').classList.contains('hidden') && !isScratchRevealed) {
                 initScratchCard();
             }
         });
