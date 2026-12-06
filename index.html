@@ -106,8 +106,11 @@
 </head>
 <body class="antialiased selection:bg-[#C86D44] selection:text-white pb-12">
 
-    <!-- Background Music Player (MP4 Audio Stream compatible with iOS Safari & Chrome) -->
-    <video id="bg-music" src="./music.mp4" loop playsinline preload="auto" style="display:none;"></video>
+    <!-- Background Music Player (Đọc âm thanh trực tiếp từ file music.mp4 trên iOS & Android) -->
+    <audio id="bg-music" preload="auto" loop playsinline>
+        <source src="./music.mp4" type="video/mp4">
+        <source src="music.mp4" type="audio/mp4">
+    </audio>
 
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-40 px-4 py-3.5 flex items-center justify-between max-w-2xl mx-auto">
@@ -121,7 +124,7 @@
 
         <div class="flex items-center gap-2">
             <!-- Sound Toggle Button -->
-            <button id="soundToggleBtn" onclick="toggleMute()" title="Bật/Tắt âm thanh chill"
+            <button id="soundToggleBtn" onclick="toggleMute()" title="Bật/Tắt nhạc nền"
                 class="w-10 h-10 rounded-full bg-[#3E2723]/85 hover:bg-[#4E342E] backdrop-blur-md border border-[#C86D44]/40 text-[#F6F1EB] flex items-center justify-center transition active:scale-95 shadow-md">
                 <i id="soundIcon" class="fa-solid fa-volume-high text-sm"></i>
             </button>
@@ -227,7 +230,7 @@
                     <span>CHẠM ĐỂ MỞ GÓI QUÀ</span>
                     <i class="fa-solid fa-mug-hot text-[#E89B74]"></i>
                 </button>
-                <p class="text-[11px] text-[#795548] mt-3 font-medium">🍃 Bật âm thanh để nghe tiếng chuông gió Đà Lạt nhé</p>
+                <p class="text-[11px] text-[#795548] mt-3 font-medium">🎵 Chạm mở gói quà để phát nhạc nền chill nhé</p>
             </div>
         </section>
 
@@ -668,7 +671,7 @@
         let activeGiftData = { ...DEFAULT_GIFT_DATA };
 
         // ==========================================
-        // 2. WEB AUDIO API - WIND CHIMES & CHILL SFX
+        // 2. BACKGROUND MUSIC (music.mp4) & SFX
         // ==========================================
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         let audioCtx = null;
@@ -682,32 +685,51 @@
             }
         }
 
+        function updateSoundIcon() {
+            const icon = document.getElementById('soundIcon');
+            if (icon) {
+                icon.className = isMuted
+                    ? 'fa-solid fa-volume-xmark text-[#E89B74]'
+                    : 'fa-solid fa-volume-high text-sm';
+            }
+        }
+
         function toggleMute() {
             isMuted = !isMuted;
-            const icon = document.getElementById('soundIcon');
+            updateSoundIcon();
             const bgMusic = document.getElementById('bg-music');
-
-            icon.className = isMuted ? 'fa-solid fa-volume-xmark text-[#E89B74]' : 'fa-solid fa-volume-high text-sm';
 
             if (bgMusic) {
                 bgMusic.muted = isMuted;
                 if (isMuted) {
                     bgMusic.pause();
                 } else {
-                    bgMusic.play().catch(err => console.warn("Chờ tương tác để phát nhạc:", err));
+                    bgMusic.volume = 0.85;
+                    bgMusic.play().catch(err => console.warn("Chờ chạm màn hình để phát nhạc:", err));
                 }
             }
 
             showToast(isMuted ? "Đã tắt nhạc nền & âm thanh" : "Đang phát nhạc nền Phê La 🎵");
         }
 
-        function startBgMusic() {
+        function startBgMusic(forceUnmute = false) {
             const bgMusic = document.getElementById('bg-music');
             if (!bgMusic) return;
+
+            if (forceUnmute && isMuted) {
+                isMuted = false;
+                updateSoundIcon();
+            }
+
             bgMusic.muted = isMuted;
             if (!isMuted) {
-                bgMusic.volume = 0.75;
-                bgMusic.play().catch(err => console.warn("Không thể tự động phát nhạc:", err));
+                bgMusic.volume = 0.85;
+                const playPromise = bgMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(err => {
+                        console.warn("Trình duyệt yêu cầu chạm để phát music.mp4:", err);
+                    });
+                }
             }
         }
 
@@ -718,7 +740,6 @@
                 const now = audioCtx.currentTime;
 
                 if (type === 'windchime') {
-                    // Pentatonic Dalat Wooden/Bamboo Wind Chime (C5, D5, E5, G5, A5, C6)
                     const chimeNotes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
                     chimeNotes.forEach((freq, idx) => {
                         const osc = audioCtx.createOscillator();
@@ -734,7 +755,6 @@
                         osc.stop(start + 0.86);
                     });
                 } else if (type === 'orderDing') {
-                    // Crisp Café Counter Bell "Ting!" (E6 + B6 harmonic)
                     [1318.51, 1975.53].forEach((freq, idx) => {
                         const osc = audioCtx.createOscillator();
                         const gain = audioCtx.createGain();
@@ -748,7 +768,6 @@
                         osc.stop(now + 0.72);
                     });
                 } else if (type === 'slurp') {
-                    // Funny Straw Slurp Sound
                     const osc = audioCtx.createOscillator();
                     const gain = audioCtx.createGain();
                     osc.type = 'triangle';
@@ -762,7 +781,6 @@
                     osc.start(now);
                     osc.stop(now + 0.4);
                 } else if (type === 'tada') {
-                    // Warm Acoustic Chord Fanfare
                     const notes = [392.00, 493.88, 587.33, 783.99];
                     notes.forEach((freq, idx) => {
                         const osc = audioCtx.createOscillator();
@@ -778,7 +796,6 @@
                         osc.stop(start + 0.52);
                     });
                 } else if (type === 'sparkle') {
-                    // Voucher Unlocked Chime
                     const freqs = [659.25, 880, 1174.66, 1318.51];
                     freqs.forEach((f, i) => {
                         const osc = audioCtx.createOscillator();
@@ -889,7 +906,6 @@
         }
 
         function cycleNextMeme() {
-            // Switch back to built-in meme stage if user clicks "Đổi Meme"
             document.getElementById('youtubeContainer').classList.add('hidden');
             document.getElementById('customImageContainer').classList.add('hidden');
             document.getElementById('builtInMemeStage').classList.remove('hidden');
@@ -916,7 +932,7 @@
         // 5. UNBOXING TEA POUCH & EARTH-TONE CONFETTI
         // ==========================================
         function openGiftBox() {
-            startBgMusic();
+            startBgMusic(true);
             playPheLaSound('windchime');
             firePheLaConfetti();
 
@@ -939,7 +955,6 @@
 
         function firePheLaConfetti() {
             if (typeof confetti === 'function') {
-                // Terracotta Copper, Forest Pine Green, Warm Cream & Golden Tea tones
                 confetti({
                     particleCount: 85,
                     spread: 75,
@@ -965,7 +980,6 @@
 
             const ctx = canvas.getContext('2d');
 
-            // Terracotta Copper & Warm Bronze Foil Gradient
             const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
             grad.addColorStop(0, '#D4835E');
             grad.addColorStop(0.5, '#C86D44');
@@ -973,7 +987,6 @@
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Subtle Tea Leaf & Forest Dot Pattern on Foil
             ctx.fillStyle = 'rgba(246, 241, 235, 0.16)';
             for (let i = 0; i < 28; i++) {
                 const lx = Math.random() * canvas.width;
@@ -983,14 +996,12 @@
                 ctx.fill();
             }
 
-            // Inner Dashed Border on Foil
             ctx.strokeStyle = 'rgba(251, 248, 243, 0.45)';
             ctx.lineWidth = 1.5;
             ctx.setLineDash([5, 4]);
             ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
             ctx.setLineDash([]);
 
-            // Foil Prompt Typography
             ctx.fillStyle = '#FBF8F3';
             ctx.font = 'bold 16px "Playfair Display", Georgia, serif';
             ctx.textAlign = 'center';
@@ -1095,20 +1106,17 @@
             c.height = 440;
             const ctx = c.getContext('2d');
 
-            // Espresso & Forest Pine Background
             const grad = ctx.createLinearGradient(0, 0, 840, 440);
             grad.addColorStop(0, '#3E2723');
             grad.addColorStop(1, '#2E4033');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, 840, 440);
 
-            // Warm Kraft Cream Ticket Card
             ctx.fillStyle = '#F6F1EB';
             ctx.beginPath();
             ctx.roundRect(30, 30, 780, 380, 24);
             ctx.fill();
 
-            // Dashed Terracotta Stamp Border
             ctx.strokeStyle = '#C86D44';
             ctx.lineWidth = 2.5;
             ctx.setLineDash([8, 6]);
@@ -1117,23 +1125,19 @@
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // Brand Title
             ctx.fillStyle = '#2E4033';
             ctx.font = 'bold 18px sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('🍂 PHÊ LA • NỐT HƯƠNG ĐẶC SẢN 🍂', 420, 92);
 
-            // Recipient Line
             ctx.fillStyle = '#6D4C41';
             ctx.font = 'italic 17px Georgia, serif';
             ctx.fillText(`Gửi tặng tâm hồn đồng điệu: ${activeGiftData.r} (Từ: ${activeGiftData.s})`, 420, 132);
 
-            // Reward Title
             ctx.fillStyle = '#3E2723';
             ctx.font = 'bold 32px Georgia, serif';
             ctx.fillText(activeGiftData.vt, 420, 198);
 
-            // Voucher Code Box
             ctx.fillStyle = '#FBF8F3';
             ctx.beginPath();
             ctx.roundRect(220, 228, 400, 66, 14);
@@ -1146,7 +1150,6 @@
             ctx.font = 'bold 28px monospace';
             ctx.fillText(`MÃ: ${activeGiftData.vc}`, 420, 270);
 
-            // Expiry / Conditions
             ctx.fillStyle = '#5D4037';
             ctx.font = '15px sans-serif';
             ctx.fillText(`Điều kiện: ${activeGiftData.ve}`, 420, 342);
@@ -1246,7 +1249,6 @@
                 window.history.replaceState(null, '', `#phela=${encodedHash}`);
             } catch (e) {}
 
-            // Render Espresso-colored QR Code
             const qrContainer = document.getElementById('qrcodeCanvasContainer');
             qrContainer.innerHTML = "";
             new QRCode(qrContainer, {
@@ -1274,26 +1276,22 @@
             const img = qrContainer.querySelector('img');
             const canvas = qrContainer.querySelector('canvas');
 
-            // Export Printable Phê La Counter / Cup Sticker QR Card
             const exportCanvas = document.createElement('canvas');
             exportCanvas.width = 440;
             exportCanvas.height = 540;
             const ctx = exportCanvas.getContext('2d');
 
-            // Espresso & Forest Background
             const grad = ctx.createLinearGradient(0, 0, 440, 540);
             grad.addColorStop(0, '#3E2723');
             grad.addColorStop(1, '#2E4033');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, 440, 540);
 
-            // Warm Kraft Cream Stamp Card
             ctx.fillStyle = '#F6F1EB';
             ctx.beginPath();
             ctx.roundRect(24, 24, 392, 492, 22);
             ctx.fill();
 
-            // Dashed Terracotta Border
             ctx.strokeStyle = '#C86D44';
             ctx.lineWidth = 2;
             ctx.setLineDash([6, 5]);
@@ -1302,7 +1300,6 @@
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // Header Brand
             ctx.fillStyle = '#3E2723';
             ctx.font = 'bold 22px Georgia, serif';
             ctx.textAlign = 'center';
@@ -1317,7 +1314,6 @@
             ctx.fillText(`Gửi: ${activeGiftData.r}`, 220, 126);
 
             const drawQRAndSave = (sourceEl) => {
-                // White Frame around QR for high contrast scanning
                 ctx.fillStyle = '#FFFFFF';
                 ctx.beginPath();
                 ctx.roundRect(92, 145, 256, 256, 14);
@@ -1373,6 +1369,16 @@
         window.addEventListener('DOMContentLoaded', () => {
             const initialData = decodeGiftDataFromHash();
             renderGiftData(initialData);
+
+            // Kích hoạt phát nhạc ngay lần chạm đầu tiên bất kỳ trên trang (nếu trình duyệt cho phép)
+            const unlockAudioOnce = () => {
+                const bgMusic = document.getElementById('bg-music');
+                if (bgMusic && bgMusic.paused && !isMuted) {
+                    bgMusic.play().catch(() => {});
+                }
+                document.removeEventListener('pointerdown', unlockAudioOnce);
+            };
+            document.addEventListener('pointerdown', unlockAudioOnce);
         });
 
         window.addEventListener('resize', () => {
