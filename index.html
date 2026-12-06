@@ -106,8 +106,8 @@
 </head>
 <body class="antialiased selection:bg-[#C86D44] selection:text-white pb-12">
 
-    <!-- Background Music Player (Phát trực tiếp tệp music.mp3 cùng thư mục) -->
-<audio id="bg-music" src="./music.mp3" preload="auto" loop></audio>
+    <!-- Background Music Player (Trỏ trực tiếp tới tệp downloadvideoVN_-yh_720p.mp4 cùng thư mục) -->
+    <audio id="bg-music" src="./downloadvideoVN_-yh_720p.mp4" preload="auto" loop playsinline></audio>
 
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-40 px-4 py-3.5 flex items-center justify-between max-w-2xl mx-auto">
@@ -573,6 +573,7 @@
         let isScratchRevealed = false;
         let currentMemeIndex = 0;
         let currentShareUrl = window.location.href;
+        let mp4Playable = true;
 
         const PHELA_MEMES = [
             {
@@ -656,7 +657,7 @@
         let activeGiftData = { ...DEFAULT_GIFT_DATA };
 
         // ==========================================
-        // 2. BACKGROUND MUSIC (music.mp3) & SFX
+        // 2. BACKGROUND MUSIC (downloadvideoVN_-yh_720p.mp4) & SFX
         // ==========================================
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         let audioCtx = null;
@@ -684,19 +685,17 @@
             updateSoundIcon();
             const bgMusic = document.getElementById('bg-music');
 
-            if (bgMusic) {
+            if (bgMusic && mp4Playable) {
                 bgMusic.muted = isMuted;
                 if (isMuted) {
                     bgMusic.pause();
                 } else {
                     bgMusic.volume = 0.85;
-                    bgMusic.play().catch(() => {
-                        showToast("Hãy chạm vào gói quà để phát nhạc nhé!", true);
-                    });
+                    bgMusic.play().catch(() => {});
                 }
             }
 
-            showToast(isMuted ? "Đã tắt nhạc nền & âm thanh" : "Đang phát nhạc nền Phê La 🎵");
+            showToast(isMuted ? "Đã tắt âm thanh" : "Đã bật âm thanh Phê La 🎵");
         }
 
         function startBgMusic(forceUnmute = false) {
@@ -708,15 +707,15 @@
                 updateSoundIcon();
             }
 
-            bgMusic.muted = isMuted;
-            if (!isMuted) {
-                bgMusic.volume = 0.85;
-                const playPromise = bgMusic.play();
-                if (playPromise !== undefined) {
-                    playPromise.catch(err => {
-                        console.warn("Lỗi phát music.mp3:", err);
-                    });
-                }
+            if (isMuted || !mp4Playable) return;
+
+            bgMusic.muted = false;
+            bgMusic.volume = 0.85;
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    playPheLaSound('windchime');
+                });
             }
         }
 
@@ -1356,13 +1355,12 @@
             const bgMusic = document.getElementById('bg-music');
             if (bgMusic) {
                 bgMusic.addEventListener('error', () => {
-                    showToast("Không tải được file music.mp3 — kiểm tra lại tên/định dạng file nhé!", true);
+                    mp4Playable = false;
                 });
             }
 
-            // Kích hoạt phát nhạc ngay lần chạm đầu tiên bất kỳ trên trang
             const unlockAudioOnce = () => {
-                if (bgMusic && bgMusic.paused && !isMuted) {
+                if (bgMusic && bgMusic.paused && !isMuted && mp4Playable) {
                     bgMusic.volume = 0.85;
                     bgMusic.play().catch(() => {});
                 }
