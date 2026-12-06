@@ -106,11 +106,8 @@
 </head>
 <body class="antialiased selection:bg-[#C86D44] selection:text-white pb-12">
 
-    <!-- Background Music Player (Đọc âm thanh trực tiếp từ file music.mp3 trên iOS & Android) -->
-    <audio id="bg-music" preload="auto" loop playsinline>
-        <source src="./music.mp3" type="video/mp3">
-        <source src="music.mp3" type="audio/mp3">
-    </audio>
+    <!-- Background Music Player (Phát trực tiếp tệp music.mp3 cùng thư mục) -->
+    <audio id="bg-music" src="./music.mp3" type="audio/mpeg" preload="auto" loop></audio>
 
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-40 px-4 py-3.5 flex items-center justify-between max-w-2xl mx-auto">
@@ -584,17 +581,12 @@
                 bottom: "\"Chiều đã thấy tay cầm ly Ô Long Nhài Sữa full trân châu gạo rang!\"",
                 svg: `<svg class="w-32 h-32 mx-auto drop-shadow-lg" viewBox="0 0 140 140" fill="none">
                         <circle cx="70" cy="70" r="60" fill="#F6F1EB" fill-opacity="0.12"/>
-                        <!-- Phê La Cup -->
                         <path d="M46 42H94L88 112C87.6 116 84.5 119 80.5 119H59.5C55.5 119 52.4 116 52 112L46 42Z" fill="#E8D8C3" stroke="#3E2723" stroke-width="2.5"/>
-                        <!-- Forest Green Sleeve -->
                         <path d="M48 64H92L90 92H50L48 64Z" fill="#2E4033"/>
                         <text x="70" y="81" text-anchor="middle" fill="#F6F1EB" font-family="Georgia, serif" font-weight="bold" font-size="9" letter-spacing="1">PHÊ LA</text>
-                        <!-- Pearls at bottom -->
                         <circle cx="60" cy="109" r="4" fill="#3E2723"/><circle cx="70" cy="111" r="4.5" fill="#C86D44"/><circle cx="80" cy="108" r="4" fill="#3E2723"/>
                         <circle cx="65" cy="102" r="3.5" fill="#C86D44"/><circle cx="75" cy="103" r="3.5" fill="#3E2723"/>
-                        <!-- Straw -->
                         <path d="M76 42L86 16" stroke="#C86D44" stroke-width="5" stroke-linecap="round"/>
-                        <!-- Cute Sunglasses -->
                         <rect x="52" y="48" width="15" height="9" rx="2" fill="#3E2723"/>
                         <rect x="73" y="48" width="15" height="9" rx="2" fill="#3E2723"/>
                         <line x1="67" y1="51" x2="73" y2="51" stroke="#3E2723" stroke-width="2"/>
@@ -606,10 +598,8 @@
                 bottom: "\"Uống xong ly này ngày mai mình giảm cân... câu chuyện của 365 ngày!\"",
                 svg: `<svg class="w-32 h-32 mx-auto drop-shadow-lg" viewBox="0 0 140 140" fill="none">
                         <circle cx="70" cy="70" r="60" fill="#C86D44" fill-opacity="0.18"/>
-                        <!-- Ice Cubes -->
                         <rect x="48" y="34" width="18" height="18" rx="4" transform="rotate(-12 48 34)" fill="#F6F1EB" fill-opacity="0.85"/>
                         <rect x="74" y="30" width="18" height="18" rx="4" transform="rotate(15 74 30)" fill="#F6F1EB" fill-opacity="0.85"/>
-                        <!-- Happy Bear/Camper Face -->
                         <circle cx="70" cy="80" r="34" fill="#D7B899" stroke="#3E2723" stroke-width="2.5"/>
                         <circle cx="44" cy="54" r="10" fill="#D7B899" stroke="#3E2723" stroke-width="2.5"/>
                         <circle cx="96" cy="54" r="10" fill="#D7B899" stroke="#3E2723" stroke-width="2.5"/>
@@ -626,14 +616,12 @@
                 bottom: "\"Nhưng cắn một hạt dẻo thơm vị rang thủ công là tha thứ hết mọi chờ đợi!\"",
                 svg: `<svg class="w-32 h-32 mx-auto drop-shadow-lg" viewBox="0 0 140 140" fill="none">
                         <circle cx="70" cy="70" r="60" fill="#2E4033" fill-opacity="0.35"/>
-                        <!-- Wooden Spoon with Golden Roasted Rice Pearls -->
                         <path d="M35 95L85 65" stroke="#C86D44" stroke-width="8" stroke-linecap="round"/>
                         <ellipse cx="92" cy="60" rx="24" ry="16" transform="rotate(-25 92 60)" fill="#D7B899" stroke="#3E2723" stroke-width="2.5"/>
                         <circle cx="86" cy="58" r="5" fill="#C86D44"/>
                         <circle cx="96" cy="53" r="5" fill="#8D5524"/>
                         <circle cx="94" cy="64" r="5" fill="#E0A96D"/>
                         <circle cx="104" cy="60" r="4.5" fill="#C86D44"/>
-                        <!-- Sparkle Hearts -->
                         <text x="38" y="52" font-size="20">✨</text>
                         <text x="95" y="105" font-size="20">🤎</text>
                       </svg>`
@@ -644,13 +632,10 @@
                 bottom: "\"Mà để ngồi ghế camping chill chill, nghe nốt hương Đà Lạt giữa lòng phố!\"",
                 svg: `<svg class="w-32 h-32 mx-auto drop-shadow-lg" viewBox="0 0 140 140" fill="none">
                         <circle cx="70" cy="70" r="60" fill="#F6F1EB" fill-opacity="0.12"/>
-                        <!-- Dalat Pine Trees & Camping Tent -->
                         <path d="M35 95L48 62L61 95H35Z" fill="#4A6B53"/>
                         <path d="M40 78L48 54L56 78H40Z" fill="#2E4033"/>
-                        <!-- Glamping Tent -->
                         <path d="M55 100L82 56L109 100H55Z" fill="#E8D8C3" stroke="#3E2723" stroke-width="2.5"/>
                         <path d="M82 56L72 100H92L82 56Z" fill="#C86D44"/>
-                        <!-- Moon & Stars -->
                         <circle cx="102" cy="40" r="8" fill="#F3C69F"/>
                         <line x1="28" y1="100" x2="114" y2="100" stroke="#F6F1EB" stroke-width="2" stroke-linecap="round"/>
                       </svg>`
@@ -705,7 +690,9 @@
                     bgMusic.pause();
                 } else {
                     bgMusic.volume = 0.85;
-                    bgMusic.play().catch(err => console.warn("Chờ chạm màn hình để phát nhạc:", err));
+                    bgMusic.play().catch(() => {
+                        showToast("Hãy chạm vào gói quà để phát nhạc nhé!", true);
+                    });
                 }
             }
 
@@ -727,7 +714,7 @@
                 const playPromise = bgMusic.play();
                 if (playPromise !== undefined) {
                     playPromise.catch(err => {
-                        console.warn("Trình duyệt yêu cầu chạm để phát music.mp3:", err);
+                        console.warn("Lỗi phát music.mp3:", err);
                     });
                 }
             }
@@ -852,24 +839,20 @@
         function renderGiftData(data) {
             activeGiftData = data;
 
-            // Cover & Postcard
             document.getElementById('coverReceiverName').textContent = data.r;
             document.getElementById('coverSenderName').textContent = data.s;
             document.getElementById('displayReceiverName').textContent = data.r;
             document.getElementById('displaySenderName').textContent = data.s;
             document.getElementById('displayMessage').textContent = data.m;
 
-            // Voucher
             document.getElementById('voucherTitleDisplay').textContent = data.vt;
             document.getElementById('voucherCodeDisplay').textContent = data.vc;
             document.getElementById('voucherExpiryDisplay').textContent = data.ve || "Áp dụng tại quầy Phê La";
 
-            // Meme Index
             const parsedIdx = parseInt(data.t, 10);
             currentMemeIndex = (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < PHELA_MEMES.length) ? parsedIdx : 0;
             renderBuiltInMeme(currentMemeIndex);
 
-            // Optional YouTube or Custom Image URL
             const ytContainer = document.getElementById('youtubeContainer');
             const imgContainer = document.getElementById('customImageContainer');
             const builtInStage = document.getElementById('builtInMemeStage');
@@ -1370,10 +1353,17 @@
             const initialData = decodeGiftDataFromHash();
             renderGiftData(initialData);
 
-            // Kích hoạt phát nhạc ngay lần chạm đầu tiên bất kỳ trên trang (nếu trình duyệt cho phép)
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic) {
+                bgMusic.addEventListener('error', () => {
+                    showToast("Không tải được file music.mp3 — kiểm tra lại tên/định dạng file nhé!", true);
+                });
+            }
+
+            // Kích hoạt phát nhạc ngay lần chạm đầu tiên bất kỳ trên trang
             const unlockAudioOnce = () => {
-                const bgMusic = document.getElementById('bg-music');
                 if (bgMusic && bgMusic.paused && !isMuted) {
+                    bgMusic.volume = 0.85;
                     bgMusic.play().catch(() => {});
                 }
                 document.removeEventListener('pointerdown', unlockAudioOnce);
