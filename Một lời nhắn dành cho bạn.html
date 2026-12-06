@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Một lời nhắn dành cho bạn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&display=swap">
+<style>
+:root{
+  --paper:#c99a62; --paper-2:#b8864f; --ribbon:#b3212b; --ribbon-d:#8a161f;
+  --card:#fffaf0; --ink:#3a2418; --muted:#7a5a45; --edge:rgba(58,36,24,.18);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#6b4a2b;--paper-2:#573a20;--card:#2a1d15;--ink:#f6e8d4;--muted:#c9ab8c;--edge:rgba(246,232,212,.2)}}
+:root[data-theme="dark"]{--paper:#6b4a2b;--paper-2:#573a20;--card:#2a1d15;--ink:#f6e8d4;--muted:#c9ab8c;--edge:rgba(246,232,212,.2)}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;
+  background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.035) 3px 4px);
+  display:flex;align-items:center;justify-content:center;padding:24px 16px}
+main{width:100%;max-width:420px;text-align:center;position:relative}
+
+/* gift */
+.gift{position:relative;width:100%;aspect-ratio:1/1;border:0;background:var(--paper-2);border-radius:6px;cursor:pointer;
+  box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 0 0 1px var(--edge);transition:transform .5s ease,opacity .5s ease;font:inherit;color:inherit;padding:0}
+.gift:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.rib-v,.rib-h{position:absolute;background:var(--ribbon);box-shadow:inset 0 0 0 1px var(--ribbon-d)}
+.rib-v{left:calc(50% - 22px);top:0;bottom:0;width:44px}
+.rib-h{top:calc(50% - 22px);left:0;right:0;height:44px;transition:transform .6s ease,opacity .6s ease}
+.rib-v{transition:transform .6s ease,opacity .6s ease}
+.bow{position:absolute;left:50%;top:50%;width:120px;height:70px;transform:translate(-50%,-50%);transition:transform .6s ease,opacity .4s}
+.bow i{position:absolute;top:0;width:56px;height:60px;border:10px solid var(--ribbon);background:var(--ribbon-d);border-radius:60% 40% 50% 50%}
+.bow i:first-child{left:0;transform:rotate(-18deg)}
+.bow i:nth-child(2){right:0;transform:scaleX(-1) rotate(-18deg)}
+.bow b{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;background:var(--ribbon);border-radius:6px;box-shadow:0 0 0 2px var(--ribbon-d)}
+.tag{position:absolute;right:14px;bottom:-18px;transform:rotate(4deg);background:var(--card);padding:10px 16px 10px 22px;
+  clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);box-shadow:0 4px 10px rgba(0,0,0,.2);font-size:14px;color:var(--ink)}
+.hint{margin-top:34px;font-size:15px;color:var(--ink);opacity:.85}
+.opened .gift{transform:scale(.55) translateY(-20px);opacity:0;pointer-events:none;position:absolute;inset:0 0 auto 0}
+.opened .rib-v,.opened .rib-h{opacity:0}
+.opened .hint{display:none}
+
+/* card */
+.card{display:none;background:var(--card);border-radius:4px;padding:40px 28px 32px;text-align:center;
+  box-shadow:0 22px 48px rgba(0,0,0,.3);border:1px solid var(--edge);position:relative}
+.opened .card{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(60px) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid var(--edge);pointer-events:none;border-radius:2px}
+.to{font-size:15px;color:var(--muted);margin:0 0 14px}
+.to strong{color:var(--ink);font-weight:600}
+h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(28px,8vw,36px);line-height:1.2;margin:0 0 20px}
+.msg{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:19px;line-height:1.7;margin:0 auto 26px;max-width:32ch;white-space:pre-line}
+.from{font-size:15px;color:var(--muted);margin:0}
+.from strong{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:500;color:var(--ribbon);margin-top:4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .from strong{color:#ee7a82}}
+:root[data-theme="dark"] .from strong{color:#ee7a82}
+
+.again{margin-top:24px;background:var(--ribbon);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:500;cursor:pointer}
+.again:active{transform:scale(.96)}
+.again:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* editor */
+.tools{margin-top:22px}
+.tools button,.tools label{font:inherit}
+.toggle{background:none;border:1px solid var(--edge);color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer;font-size:14px}
+.toggle:focus-visible,.edit input:focus-visible,.edit textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.edit{display:none;margin-top:14px;text-align:left;background:var(--card);border-radius:8px;padding:16px;border:1px solid var(--edge)}
+.edit.on{display:block}
+.edit label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.edit label:first-child{margin-top:0}
+.edit input,.edit textarea{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:6px;border:1px solid var(--edge);background:transparent;color:var(--ink)}
+.edit textarea{min-height:110px;resize:vertical}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+  <button class="gift" id="gift" aria-label="Chạm để mở quà">
+    <span class="rib-v"></span><span class="rib-h"></span>
+    <span class="bow"><i></i><i></i><b></b></span>
+    <span class="tag" id="tagText">Gửi bạn</span>
+  </button>
+  <p class="hint">Chạm vào hộp quà để mở lời nhắn</p>
+
+  <article class="card" aria-live="polite">
+    <p class="to">Gửi <strong id="toOut">bạn</strong></p>
+    <h1 id="titleOut">Chúc mừng sinh nhật!</h1>
+    <p class="msg" id="msgOut"></p>
+    <p class="from">Thương gửi,<strong id="fromOut"></strong></p>
+    <button class="again" id="again">Chúc khác 🎲</button>
+  </article>
+
+  <div class="tools">
+    <button class="toggle" id="toggle" aria-expanded="false" aria-controls="edit">Soạn lời chúc</button>
+    <div class="edit" id="edit">
+      <label for="iTo">Người nhận</label><input id="iTo" value="Linh">
+      <label for="iMsg">Thêm lời chúc riêng (mỗi dòng một câu)</label>
+      <textarea id="iMsg" placeholder="Ví dụ: Chúc mày hết ế nhé!"></textarea>
+      <label for="iFrom">Người gửi</label><input id="iFrom" value="Minh">
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var app=$('app');
+  var W=[
+  {t:'Ting ting! Có biến!',m:'Chúc bạn tiền về như nước, ví dày như bánh tráng trộn nhiều trứng cút.'},
+  {t:'Alo alo, vũ trụ gọi',m:'Chúc bạn crush nhắn trước, sếp duyệt lương, mẹ không hỏi bao giờ cưới.'},
+  {t:'Thông báo khẩn',m:'Chúc bạn ăn không béo, ngủ đủ giấc, deadline tự dời sang kiếp sau.'},
+  {t:'Quà này không hoàn trả',m:'Chúc bạn xinh như có filter, giàu như trong mơ, và ngoài đời vẫn xinh không cần filter.'},
+  {t:'Dô dô dô!',m:'Một ly cho sức khỏe, hai ly cho tình yêu, ba ly cho… mai nhớ uống nước lọc nha.'},
+  {t:'Bạn được chọn!',m:'Chúc bạn trúng vé số, trúng tình yêu, trúng luôn cái deal sale 99k chưa kịp hết hàng.'},
+  {t:'Wifi mạnh, lòng thanh',m:'Chúc bạn wifi luôn đủ vạch, pin luôn trên 50%, ví luôn dư để mua trà sữa full topping.'},
+  {t:'Phát quà đây',m:'Chúc bạn ngủ dậy thấy tài khoản có thêm số 0, ngủ tiếp dậy thấy thêm số 0 nữa.'},
+  {t:'Cảnh báo cực vui',m:'Chúc bạn cười nhiều đến mức hàng xóm tưởng bạn trúng số.'},
+  {t:'Tin nóng hổi',m:'Chúc bạn gặp gì cũng được giảm giá, ăn gì cũng không lên cân, nhìn gương thấy mỹ nhân.'},
+  {t:'Cho đời bớt cà khịa',m:'Chúc bạn hết ế, hết nghèo, hết thức khuya. À mà thức khuya vẫn được nhé.'},
+  {t:'Biết gì chưa?',m:'Bạn là phiên bản giới hạn, không ai copy được. Chúc bạn luôn hiếm và luôn vui.'},
+  {t:'Seen là có rep',m:'Chúc bạn nhắn tin là có người rep liền, rep xong thả tim, thả tim xong mời đi ăn.'},
+  {t:'Lên level rồi nè',m:'Chúc bạn lên level mỗi ngày: sáng cười, trưa no, tối ngủ ngon, cuối tháng vẫn còn tiền.'},
+  {t:'Cứ vui đi đã',m:'Chúc bạn mọi việc đều ổn. Không ổn thì cứ ăn, ăn xong sẽ ổn.'},
+  {t:'Nhắn nhủ nhỏ',m:'Đừng buồn nữa, tháng này còn mấy ngày nữa là lương rồi. À… tháng sau mới tới.'},
+  {t:'Hết nhạc buồn',m:'Chúc bạn đổi playlist buồn thành nhạc nhảy, đổi mì gói thành lẩu, đổi crush thành người yêu.'},
+  {t:'Buff may mắn x100',m:'Chúc bạn mở hộp mù ra hàng hiếm, bốc thăm trúng giải, bấm thang máy là tới liền.'},
+  {t:'Ôm một cái online',m:'Ôm nè 🫂 Chúc bạn khỏe như trâu, đẹp như hoa, vui như Tết.'},
+  {t:'Quà bất ngờ',m:'Chúc bạn mở app nào cũng có mã giảm giá, mở tủ lạnh nào cũng còn đồ ăn, mở lòng ai cũng gặp người thương.'}
+  ];
+  var bag=[];
+  function pool(){
+    var extra=$('iMsg').value.split('\n').map(function(s){return s.trim()}).filter(Boolean).map(function(s){return {t:'Lời chúc riêng',m:s}});
+    return W.concat(extra);
+  }
+  function pick(){
+    var p=pool();
+    if(!bag.length){
+      bag=p.map(function(_,i){return i});
+      for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=bag[i];bag[i]=bag[j];bag[j]=t}
+    }
+    var w=p[bag.pop()]||p[0];
+    $('titleOut').textContent=w.t;
+    $('msgOut').textContent=w.m;
+  }
+  function names(){
+    var to=$('iTo').value.trim()||'bạn';
+    $('toOut').textContent=to;
+    $('tagText').textContent='Gửi '+to;
+    $('fromOut').textContent=$('iFrom').value;
+  }
+  ['iTo','iFrom'].forEach(function(id){$(id).addEventListener('input',names)});
+  $('iMsg').addEventListener('input',function(){bag=[]});
+  $('again').addEventListener('click',pick);
+  $('gift').addEventListener('click',pick);
+  names();
+  pick();
+  $('gift').addEventListener('click',function(){
+    app.classList.add('opened');
+    var c=document.querySelector('.card'); if(c&&c.scrollIntoView){c.scrollIntoView({block:'center',behavior:'smooth'})}
+  });
+  $('toggle').addEventListener('click',function(){
+    var on=$('edit').classList.toggle('on');
+    this.setAttribute('aria-expanded',on);
+    this.textContent=on?'Ẩn phần soạn':'Soạn lời chúc';
+  });
+})();
+</script>
+</body>
+</html>
