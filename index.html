@@ -106,10 +106,10 @@
 </head>
 <body class="antialiased selection:bg-[#C86D44] selection:text-white pb-12">
 
-    <!-- Background Music Player (Đọc âm thanh trực tiếp từ file music.mp4 trên iOS & Android) -->
+    <!-- Background Music Player (Đọc âm thanh trực tiếp từ file music.mp3 trên iOS & Android) -->
     <audio id="bg-music" preload="auto" loop playsinline>
-        <source src="./music.mp4" type="video/mp4">
-        <source src="music.mp4" type="audio/mp4">
+        <source src="./music.mp3" type="video/mp3">
+        <source src="music.mp3" type="audio/mp3">
     </audio>
 
     <!-- Top Navigation Bar -->
@@ -671,7 +671,7 @@
         let activeGiftData = { ...DEFAULT_GIFT_DATA };
 
         // ==========================================
-        // 2. BACKGROUND MUSIC (music.mp4) & SFX
+        // 2. BACKGROUND MUSIC (music.mp3) & SFX
         // ==========================================
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         let audioCtx = null;
@@ -727,7 +727,7 @@
                 const playPromise = bgMusic.play();
                 if (playPromise !== undefined) {
                     playPromise.catch(err => {
-                        console.warn("Trình duyệt yêu cầu chạm để phát music.mp4:", err);
+                        console.warn("Trình duyệt yêu cầu chạm để phát music.mp3:", err);
                     });
                 }
             }
